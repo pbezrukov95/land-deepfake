@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepfake Пазл — Цифровая грамотность</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --red-500: #ef4444;
+  --amber-500: #f59e0b;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--blue-50) 0%, #ffffff 100%);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-200);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--blue-700);
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--gray-600);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+nav a:hover, nav a:focus {
+  background: var(--blue-50);
+  color: var(--blue-700);
+  outline: none;
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* Hero */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--gray-600);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+/* Game Section */
+.game-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.game-container {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.game-header {
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  color: white;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.game-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.game-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.stat-icon {
+  font-size: 1.1rem;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Controls */
+.game-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--blue-600);
+  color: white;
+}
+
+.btn-primary:hover { background: var(--blue-700); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+}
+
+.btn-secondary:hover { background: var(--gray-200); }
+
+.btn-success {
+  background: var(--green-500);
+  color: white;
+}
+
+.btn-success:hover { background: var(--green-600); }
+
+.btn-warning {
+  background: var(--amber-500);
+  color: white;
+}
+
+.btn-warning:hover { background: #d97706; }
+
+/* Puzzle Area */
+.puzzle-wrapper {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--gray-200);
+  padding: 4px;
+  border-radius: var(--radius);
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.puzzle-slot {
+  background: var(--gray-100);
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  aspect-ratio: 1;
+}
+
+.puzzle-slot.drag-over {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 2px var(--blue-400);
+}
+
+.puzzle-slot.correct {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.puzzle-slot.hint-highlight {
+  animation: hintPulse 1s ease-in-out 3;
+}
+
+@keyframes hintPulse {
+  0%, 100% { box-shadow: inset 0 0 0 2px transparent; }
+  50% { box-shadow: inset 0 0 0 3px var(--amber-500); background: rgba(245, 158, 11, 0.15); }
+}
+
+.puzzle-piece {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  cursor: grab;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.puzzle-piece:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.puzzle-piece.dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+  transform: scale(1.08);
+  box-shadow: var(--shadow-xl);
+  z-index: 1000;
+}
+
+.puzzle-piece.locked {
+  cursor: default;
+  box-shadow: 0 0 0 2px var(--green-500);
+}
+
+.puzzle-piece.locked:hover {
+  transform: none;
+}
+
+.puzzle-piece svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.piece-number {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  font-size: 0.6rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Reference image */
+.reference-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 180px;
+}
+
+.reference-image {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius);
+  border: 2px solid var(--gray-200);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.reference-image svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reference-label {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+/* Difficulty selector */
+.difficulty-selector {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.diff-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.diff-btn:hover { border-color: var(--blue-300); }
+
+.diff-btn.active {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+/* Progress bar */
+.progress-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-500), var(--green-500));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1);
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.modal h2 {
+  font-size: 1.5rem;
+  color: var(--gray-900);
+  margin-bottom: 0.75rem;
+}
+
+.modal p {
+  color: var(--gray-600);
+  margin-bottom: 1.5rem;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-stat {
+  background: var(--gray-50);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.modal-stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+.modal-stat-label {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Info Sections */
+.info-sections {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--gray-900);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--gray-500);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.info-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-200);
+}
+
+.info-card-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--blue-50);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.info-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.info-card p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Tips section */
+.tips-list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tip-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border-left: 4px solid var(--blue-500);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.tip-number {
+  width: 32px;
+  height: 32px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.tip-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.25rem;
+}
+
+.tip-content p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+/* Quiz section */
+.quiz-section {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+}
+
+.quiz-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 1.5rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-option {
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  background: white;
+  text-align: left;
+  font-family: inherit;
+  color: var(--gray-700);
+}
+
+.quiz-option:hover {
+  border-color: var(--blue-300);
+  background: var(--blue-50);
+}
+
+.quiz-option.selected {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.quiz-option.correct {
+  border-color: var(--green-500);
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--green-600);
+}
+
+.quiz-option.wrong {
+  border-color: var(--red-500);
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--red-500);
+}
+
+.quiz-feedback {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.quiz-feedback.show { display: block; }
+
+.quiz-feedback.correct {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--green-600);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.quiz-feedback.wrong {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--red-500);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.quiz-progress {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+footer {
+  background: var(--gray-800);
+  color: var(--gray-300);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+footer p {
+  font-size: 0.9rem;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--gray-800);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  transition: transform 0.3s;
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-inner { justify-content: center; }
+  nav { justify-content: center; }
+  .puzzle-wrapper { flex-direction: column; align-items: center; }
+  .reference-panel { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .reference-image { width: 140px; height: 140px; }
+  .game-header { flex-direction: column; text-align: center; }
+  .game-stats { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 2rem 1rem 1.5rem; }
+  .game-body { padding: 1rem; }
+  .puzzle-board { gap: 2px; padding: 2px; }
+  .btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+  .game-controls { gap: 0.5rem; }
+  .info-card { padding: 1.25rem; }
+  .quiz-section { padding: 1.25rem; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.celebrate { animation: celebrate 0.5s ease; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--blue-600);
+  color: white;
+  padding: 0.5rem 1rem;
+  z-index: 200;
+  transition: top 0.2s;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus { top: 0; }
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<a href="#game" class="skip-link">Перейти к игре</a>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon" aria-hidden="true">🛡️</div>
+      <span>DigitalShield</span>
+    </div>
+    <nav aria-label="Основная навигация">
+      <a href="#game">Игра</a>
+      <a href="#about">О Deepfake</a>
+      <a href="#signs">Признаки</a>
+      <a href="#tips">Советы</a>
+      <a href="#quiz">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Собери пазл и узнай, <span>как распознать Deepfake</span></h1>
+    <p>Интерактивная игра-пазл поможет вам разобраться в технологиях подделки медиа и научиться отличать реальное от искусственного. Перетащите фрагменты на свои места!</p>
+  </section>
+
+  <!-- Game -->
+  <section class="game-section" id="game" aria-labelledby="game-heading">
+    <div class="game-container">
+      <div class="game-header">
+        <h2 class="game-title" id="game-heading">🧩 Пазл: Цифровой щит</h2>
+        <div class="game-stats">
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">⏱️</span>
+            <span>Время:</span>
+            <span class="stat-value" id="timer" aria-live="polite">00:00</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">🔄</span>
+            <span>Ходы:</span>
+            <span class="stat-value" id="moves">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">✅</span>
+            <span>Собрано:</span>
+            <span class="stat-value" id="placed">0/16</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <!-- Difficulty -->
+        <div>
+          <p style="text-align:center; font-size:0.85rem; color:var(--gray-500); margin-bottom:0.5rem; font-weight:500;">Сложность:</p>
+          <div class="difficulty-selector" role="radiogroup" aria-label="Выбор сложности">
+            <button class="diff-btn active" data-diff="easy" role="radio" aria-checked="true">Легко (подсказки)</button>
+            <button class="diff-btn" data-diff="medium" role="radio" aria-checked="false">Средне</button>
+            <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false">Сложно (без номеров)</button>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container">
+          <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="16" aria-label="Прогресс сборки пазла">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 из 16 элементов собрано</div>
+        </div>
+
+        <!-- Puzzle Area -->
+        <div class="puzzle-wrapper">
+          <div class="puzzle-board" id="puzzleBoard" aria-label="Игровое поле пазла 4 на 4">
+            <!-- 16 slots generated by JS -->
+          </div>
+          <div class="reference-panel">
+            <div class="reference-image" id="referenceImage" aria-label="Образец для сборки"></div>
+            <span class="reference-label">Образец</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="game-controls">
+          <button class="btn btn-primary" id="btnShuffle" aria-label="Перемешать пазл">🔀 Перемешать</button>
+          <button class="btn btn-warning" id="btnHint" aria-label="Показать подсказку">💡 Подсказка <span id="hintCount">(3)</span></button>
+          <button class="btn btn-secondary" id="btnPreview" aria-label="Предпросмотр изображения">👁️ Предпросмотр</button>
+          <button class="btn btn-secondary" id="btnReset" aria-label="Сбросить игру">🔄 Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Deepfake -->
+  <section class="info-sections" id="about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">Что такое Deepfake?</h2>
+    <p class="section-subtitle">Технологии синтетических медиа и их влияние на общество</p>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🤖</div>
+        <h3>Определение</h3>
+        <p>Deepfake — это синтетическое медиа, созданное с помощью искусственного интеллекта, которое подменяет лицо, голос или действия человека в видео, аудио или изображениях.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🧠</div>
+        <h3>Как это работает</h3>
+        <p>В основе лежат генеративно-состязательные сети (GAN) и автоэнкодеры. ИИ обучается на большом количестве данных и создаёт реалистичные подделки, неотличимые от originals.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">⚠️</div>
+        <h3>Угрозы</h3>
+        <p>Deepfake используется для дезинформации, мошенничества, создания фальшивых новостей, компрометации людей и манипуляции общественным мнением.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">📊</div>
+        <h3>Масштаб проблемы</h3>
+        <p>Количество deepfake-контента растёт экспоненциально. По прогнозам, к 2026 году большинство видео в интернете будет содержать синтетические элементы.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🎭</div>
+        <h3>Виды Deepfake</h3>
+        <p>Существуют подделки лица (face swap), синтеза голоса (voice clone), генерации видео с нуля (full body), а также подделка текстов и изображений.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">⚖️</div>
+        <h3>Правовое регулирование</h3>
+        <p>Многие страны принимают законы против злонамеренного использования deepfake. В ЕС принят AI Act, регулирующий создание и распространение синтетического контента.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Signs -->
+  <section class="info-sections" id="signs" aria-labelledby="signs-title">
+    <h2 class="section-title" id="signs-title">Признаки подделки</h2>
+    <p class="section-subtitle">На что обращать внимание при просмотре медиа</p>
+    <div class="tips-list">
+      <div class="tip-item">
+        <div class="tip-number">1</div>
+        <div class="tip-content">
+          <h4>Неестественные движения глаз</h4>
+          <p>Обратите внимание на моргание — оно может быть неестественно редким или отсутствовать. Также проверяйте направление взгляда и отражения в глазах.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">2</div>
+        <div class="tip-content">
+          <h4>Проблемы с границами лица</h4>
+          <p>Ищите размытые или нечёткие границы между лицом и фоном, особенно вокруг подбородка, ушей и линии волос. Могут быть видны артефакты наложения.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">3</div>
+        <div class="tip-content">
+          <h4>Несоответствие освещения и теней</h4>
+          <p>Проверьте, совпадает ли направление света на лице с освещением окружения. Тени должны быть последовательными и естественными.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">4</div>
+        <div class="tip-content">
+          <h4>Аномалии синхронизации губ</h4>
+          <p>Движения губ могут не совпадать с произносимыми звуками. Обратите внимание на неестественные движения рта и задержки в синхронизации.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">5</div>
+        <div class="tip-content">
+          <h4>Странные текстуры кожи</h4>
+          <p>Кожа может выглядеть слишком гладкой или иметь неестественный блеск. Обратите внимание на отсутствие пор, морщин и других естественных деталей.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">6</div>
+        <div class="tip-content">
+          <h4>Артефакты вокруг зубов и волос</h4>
+          <p>Зубы часто выглядят размытыми или сливаются. Волосы могут иметь неестественные границы и двигаться неестественно при поворотах головы.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">7</div>
+        <div class="tip-content">
+          <h4>Проверка источника</h4>
+          <p>Всегда проверяйте источник информации. Надёжные СМИ обычно имеют верифицированный контент. Сомнительные источники — повод для проверки.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">8</div>
+        <div class="tip-content">
+          <h4>Эмоциональная манипуляция</h4>
+          <p>Deepfake часто создаётся для провокации сильных эмоций. Если контент вызывает шок или гнев — остановитесь и проверьте информацию.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section class="info-sections" id="tips" aria-labelledby="tips-title">
+    <h2 class="section-title" id="tips-title">Советы по цифровой грамотности</h2>
+    <p class="section-subtitle">Как защитить себя в эпоху синтетических медиа</p>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🔍</div>
+        <h3>Критическое мышление</h3>
+        <p>Не верьте всему, что видите. Задавайте вопросы: кто создал этот контент? Какая у него цель? Есть ли подтверждения из других источников?</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🔗</div>
+        <h3>Перекрёстная проверка</h3>
+        <p>Ищите одну и ту же информацию в нескольких независимых источниках. Если новость подтверждается только одним сомнительным источником — это подозрительно.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">🛠️</div>
+        <h3>Инструменты проверки</h3>
+        <p>Используйте сервисы обратного поиска изображений, проверяйте метаданные файлов и используйте инструменты обнаружения deepfake.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-icon" aria-hidden="true">📚</div>
+        <h3>Постоянное обучение</h3>
+        <p>Технологии постоянно развиваются. Следите за новыми методами обнаружения подделок и делитесь знаниями с близкими.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="info-sections" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="section-title" id="quiz-title">Проверь свои знания</h2>
+    <p class="section-subtitle">Небольшой тест по цифровой грамотности</p>
+    <div class="quiz-section" id="quizContainer">
+      <div class="quiz-progress" id="quizProgress">Вопрос 1 из 5</div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions" role="radiogroup"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="btn btn-primary" id="quizNext" style="display:none;">Следующий вопрос →</button>
+      <div id="quizResult" style="display:none; text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;" id="quizResultIcon"></div>
+        <h3 id="quizResultTitle" style="margin-bottom:0.5rem;"></h3>
+        <p id="quizResultText" style="color:var(--gray-600); margin-bottom:1rem;"></p>
+        <button class="btn btn-primary" id="quizRestart">Пройти заново</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Win Modal -->
+<div class="modal-overlay" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h2 id="winTitle">Поздравляем!</h2>
+    <p>Вы успешно собрали пазл! Теперь вы знаете, как выглядит цифровой щит.</p>
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="modal-stat-value" id="finalTime">00:00</div>
+        <div class="modal-stat-label">Время</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value" id="finalMoves">0</div>
+        <div class="modal-stat-label">Ходов</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value" id="finalHints">0</div>
+        <div class="modal-stat-label">Подсказок</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value" id="finalDifficulty">—</div>
+        <div class="modal-stat-label">Сложность</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnPlayAgain">Играть снова</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<footer>
+  <p>🛡️ DigitalShield — Обучение цифровой грамотности © 2026</p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ==================== SVG IMAGE ====================
+  function createPuzzleSVG() {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#1e40af"/>
+          <stop offset="50%" style="stop-color:#2563eb"/>
+          <stop offset="100%" style="stop-color:#3b82f6"/>
+        </linearGradient>
+        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#60a5fa"/>
+          <stop offset="100%" style="stop-color:#1d4ed8"/>
+        </linearGradient>
+        <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#fbbf24"/>
+          <stop offset="100%" style="stop-color:#f59e0b"/>
+        </linearGradient>
+        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#93c5fd;stop-opacity:0.4"/>
+          <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:0"/>
+        </radialGradient>
+        <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+
+      <!-- Background -->
+      <rect width="400" height="400" fill="url(#bgGrad)"/>
+      <rect width="400" height="400" fill="url(#gridPattern)"/>
+
+      <!-- Glow effect -->
+      <circle cx="200" cy="200" r="180" fill="url(#glowGrad)"/>
+
+      <!-- Circuit lines -->
+      <g stroke="rgba(147,197,253,0.3)" stroke-width="1" fill="none">
+        <path d="M 0 80 L 80 80 L 80 120"/>
+        <path d="M 400 100 L 320 100 L 320 150"/>
+        <path d="M 50 400 L 50 350 L 100 350"/>
+        <path d="M 350 400 L 350 340 L 300 340"/>
+        <path d="M 0 250 L 60 250"/>
+        <path d="M 400 280 L 340 280"/>
+        <circle cx="80" cy="80" r="3" fill="rgba(147,197,253,0.5)"/>
+        <circle cx="320" cy="100" r="3" fill="rgba(147,197,253,0.5)"/>
+        <circle cx="50" cy="350" r="3" fill="rgba(147,197,253,0.5)"/>
+        <circle cx="350" cy="340" r="3" fill="rgba(147,197,253,0.5)"/>
+      </g>
+
+      <!-- Binary code decoration -->
+      <g fill="rgba(147,197,253,0.15)" font-family="monospace" font-size="10">
+        <text x="10" y="30">01101001</text>
+        <text x="310" y="30">10110100</text>
+        <text x="10" y="380">11001010</text>
+        <text x="310" y="380">01010110</text>
+      </g>
+
+      <!-- Shield -->
+      <g transform="translate(200, 185)">
+        <path d="M 0 -80 L 65 -55 L 65 20 Q 65 65 0 90 Q -65 65 -65 20 L -65 -55 Z"
+              fill="url(#shieldGrad)" stroke="white" stroke-width="3" opacity="0.95"/>
+        <path d="M 0 -65 L 50 -45 L 50 15 Q 50 50 0 70 Q -50 50 -50 15 L -50 -45 Z"
+              fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
+        <!-- Checkmark inside shield -->
+        <path d="M -20 5 L -5 20 L 25 -15" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Face silhouette (left) -->
+      <g transform="translate(85, 180)" opacity="0.8">
+        <circle cx="0" cy="0" r="35" fill="url(#faceGrad)" opacity="0.3"/>
+        <circle cx="0" cy="-5" r="25" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="-8" cy="-10" r="3" fill="#fbbf24"/>
+        <circle cx="8" cy="-10" r="3" fill="#fbbf24"/>
+        <path d="M -8 5 Q 0 12 8 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Digital face (right) - pixelated -->
+      <g transform="translate(315, 180)" opacity="0.8">
+        <circle cx="0" cy="0" r="35" fill="rgba(96,165,250,0.3)"/>
+        <rect x="-15" y="-18" width="6" height="6" fill="#60a5fa"/>
+        <rect x="9" y="-18" width="6" height="6" fill="#60a5fa"/>
+        <rect x="-20" y="-10" width="6" height="6" fill="#93c5fd" opacity="0.7"/>
+        <rect x="14" y="-10" width="6" height="6" fill="#93c5fd" opacity="0.7"/>
+        <rect x="-10" y="2" width="6" height="6" fill="#60a5fa"/>
+        <rect x="-2" y="2" width="6" height="6" fill="#60a5fa"/>
+        <rect x="6" y="2" width="6" height="6" fill="#60a5fa"/>
+        <rect x="-15" y="10" width="6" height="6" fill="#93c5fd" opacity="0.5"/>
+        <rect x="10" y="10" width="6" height="6" fill="#93c5fd" opacity="0.5"/>
+      </g>
+
+      <!-- Connection arrows -->
+      <g stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-dasharray="5 3">
+        <path d="M 120 180 L 145 180"/>
+        <path d="M 255 180 L 280 180"/>
+      </g>
+
+      <!-- Magnifying glass -->
+      <g transform="translate(200, 320)">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="white" stroke-width="3"/>
+        <circle cx="0" cy="0" r="18" fill="rgba(255,255,255,0.1)"/>
+        <line x1="15" y1="15" x2="28" y2="28" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <text x="-8" y="5" fill="white" font-size="14" font-weight="bold">?</text>
+      </g>
+
+      <!-- Lock icon top -->
+      <g transform="translate(200, 55)">
+        <rect x="-15" y="-5" width="30" height="22" rx="3" fill="white" opacity="0.9"/>
+        <path d="M -8 -5 L -8 -12 Q -8 -20 0 -20 Q 8 -20 8 -12 L 8 -5" fill="none" stroke="white" stroke-width="3" opacity="0.9"/>
+        <circle cx="0" cy="6" r="3" fill="#1e40af"/>
+        <rect x="-1" y="6" width="2" height="6" fill="#1e40af"/>
+      </g>
+
+      <!-- Title text -->
+      <text x="200" y="380" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="sans-serif" letter-spacing="2">DIGITAL SHIELD</text>
+
+      <!-- Decorative dots -->
+      <g fill="rgba(255,255,255,0.3)">
+        <circle cx="30" cy="200" r="2"/>
+        <circle cx="370" cy="200" r="2"/>
+        <circle cx="200" cy="120" r="2"/>
+        <circle cx="150" cy="300" r="2"/>
+        <circle cx="250" cy="300" r="2"/>
+      </g>
+
+      <!-- Corner decorations -->
+      <g stroke="rgba(147,197,253,0.4)" stroke-width="2" fill="none">
+        <path d="M 15 15 L 15 35 M 15 15 L 35 15"/>
+        <path d="M 385 15 L 385 35 M 385 15 L 365 15"/>
+        <path d="M 15 385 L 15 365 M 15 385 L 35 385"/>
+        <path d="M 385 385 L 385 365 M 385 385 L 365 385"/>
+      </g>
+    </svg>`;
+  }
+
+  // ==================== GAME STATE ====================
+  const TOTAL_PIECES = 16;
+  const GRID_SIZE = 4;
+
+  let state = {
+    pieces: [], // array of {id, currentSlot, correctSlot}
+    moves: 0,
+    hintsUsed: 0,
+    maxHints: 3,
+    timerSeconds: 0,
+    timerInterval: null,
+    isRunning: false,
+    isComplete: false,
+    difficulty: 'easy',
+    selectedPiece: null,
+    dragPiece: null
+  };
+
+  // ==================== DOM ELEMENTS ====================
+  const board = document.getElementById('puzzleBoard');
+  const timerEl = document.getElementById('timer');
+  const movesEl = document.getElementById('moves');
+  const placedEl = document.getElementById('placed');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const hintCountEl = document.getElementById('hintCount');
+  const referenceImage = document.getElementById('referenceImage');
+  const winModal = document.getElementById('winModal');
+  const toast = document.getElementById('toast');
+
+  // ==================== INITIALIZATION ====================
+  function init() {
+    // Set reference image
+    referenceImage.innerHTML = createPuzzleSVG();
+
+    // Load saved state
+    loadState();
+
+    // Create board slots
+    createBoard();
+
+    // Setup event listeners
+    setupControls();
+    setupDifficulty();
+    setupQuiz();
+
+    // If no saved game, start new
+    if (state.pieces.length === 0) {
+      startNewGame();
+    } else {
+      renderPieces();
+      updateStats();
+      startTimer();
+    }
+  }
+
+  function createBoard() {
+    board.innerHTML = '';
+    for (let i = 0; i < TOTAL_PIECES; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'puzzle-slot';
+      slot.dataset.slot = i;
+      slot.setAttribute('role', 'gridcell');
+      slot.setAttribute('aria-label', 'Слот ' + (i + 1));
+
+      // Drop zone events
+      slot.addEventListener('dragover', handleDragOver);
+      slot.addEventListener('dragenter', handleDragEnter);
+      slot.addEventListener('dragleave', handleDragLeave);
+      slot.addEventListener('drop', handleDrop);
+
+      // Click to select/swap
+      slot.addEventListener('click', handleSlotClick);
+
+      board.appendChild(slot);
+    }
+  }
+
+  function startNewGame() {
+    state.pieces = [];
+    state.moves = 0;
+    state.hintsUsed = 0;
+    state.timerSeconds = 0;
+    state.isComplete = false;
+    state.selectedPiece = null;
+
+    // Create pieces with shuffled positions
+    const positions = Array.from({length: TOTAL_PIECES}, (_, i) => i);
+    shuffleArray(positions);
+
+    for (let i = 0; i < TOTAL_PIECES; i++) {
+      state.pieces.push({
+        id: i,
+        currentSlot: positions[i],
+        correctSlot: i
+      });
+    }
+
+    renderPieces();
+    updateStats();
+    resetTimer();
+    startTimer();
+    saveState();
+  }
+
+  // ==================== RENDERING ====================
+  function renderPieces() {
+    // Clear all slots
+    const slots = board.querySelectorAll('.puzzle-slot');
+    slots.forEach(slot => {
+      slot.innerHTML = '';
+      slot.classList.remove('correct', 'hint-highlight');
+    });
+
+    // Place pieces
+    state.pieces.forEach(piece => {
+      const slot = board.querySelector(`[data-slot="${piece.currentSlot}"]`);
+      if (slot) {
+        const pieceEl = createPieceElement(piece);
+        slot.appendChild(pieceEl);
+
+        if (piece.currentSlot === piece.correctSlot) {
+          slot.classList.add('correct');
+          pieceEl.classList.add('locked');
+        }
+      }
+    });
+  }
+
+  function createPieceElement(piece) {
+    const pieceEl = document.createElement('div');
+    pieceEl.className = 'puzzle-piece';
+    pieceEl.dataset.pieceId = piece.id;
+    pieceEl.setAttribute('role', 'button');
+    pieceEl.setAttribute('aria-label', 'Фрагмент ' + (piece.id + 1));
+    pieceEl.setAttribute('tabindex', '0');
+
+    if (piece.currentSlot === piece.correctSlot) {
+      pieceEl.classList.add('locked');
+    }
+
+    // Create SVG fragment for this piece
+    const row = Math.floor(piece.id / GRID_SIZE);
+    const col = piece.id % GRID_SIZE;
+    const viewBox = `${col * 100} ${row * 100} 100 100`;
+
+    const svgContent = createPuzzleSVG();
+    const parser = new DOMParser();
+    const svgDoc = parser.parseFromString(svgContent, 'image/svg+xml');
+    const svgEl = svgDoc.querySelector('svg');
+    svgEl.setAttribute('viewBox', viewBox);
+    svgEl.setAttribute('width', '100%');
+    svgEl.setAttribute('height', '100%');
+    svgEl.removeAttribute('width');
+    svgEl.removeAttribute('height');
+
+    pieceEl.appendChild(svgEl);
+
+    // Add number if not hard difficulty
+    if (state.difficulty !== 'hard') {
+      const numEl = document.createElement('span');
+      numEl.className = 'piece-number';
+      numEl.textContent = piece.id + 1;
+      pieceEl.appendChild(numEl);
+    }
+
+    // Drag events
+    pieceEl.setAttribute('draggable', 'true');
+    pieceEl.addEventListener('dragstart', handleDragStart);
+    pieceEl.addEventListener('dragend', handleDragEnd);
+
+    // Touch events
+    pieceEl.addEventListener('touchstart', handleTouchStart, {passive: false});
+    pieceEl.addEventListener('touchmove', handleTouchMove, {passive: false});
+    pieceEl.addEventListener('touchend', handleTouchEnd, {passive: false});
+
+    // Keyboard
+    pieceEl.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handlePieceClick(piece.id);
+      }
+    });
+
+    return pieceEl;
+  }
+
+  // ==================== DRAG AND DROP ====================
+  let dragData = { pieceId: null, sourceSlot: null };
+
+  function handleDragStart(e) {
+    const pieceEl = e.target.closest('.puzzle-piece');
+    if (!pieceEl || pieceEl.classList.contains('locked')) {
+      e.preventDefault();
+      return;
+    }
+
+    const pieceId = parseInt(pieceEl.dataset.pieceId);
+    const piece = state.pieces.find(p => p.id === pieceId);
+
+    dragData.pieceId = pieceId;
+    dragData.sourceSlot = piece.currentSlot;
+
+    pieceEl.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', pieceId.toString());
+
+    if (!state.isRunning && !state.isComplete) {
+      startTimer();
+    }
+  }
+
+  function handleDragEnd(e) {
+    const pieceEl = e.target.closest('.puzzle-piece');
+    if (pieceEl) {
+      pieceEl.classList.remove('dragging');
+    }
+    document.querySelectorAll('.puzzle-slot').forEach(s => s.classList.remove('drag-over'));
+  }
+
+  function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  }
+
+  function handleDragEnter(e) {
+    e.preventDefault();
+    const slot = e.target.closest('.puzzle-slot');
+    if (slot) {
+      slot.classList.add('drag-over');
+    }
+  }
+
+  function handleDragLeave(e) {
+    const slot = e.target.closest('.puzzle-slot');
+    if (slot && !slot.contains(e.relatedTarget)) {
+      slot.classList.remove('drag-over');
+    }
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    const slot = e.target.closest('.puzzle-slot');
+    if (!slot) return;
+
+    slot.classList.remove('drag-over');
+
+    const targetSlot = parseInt(slot.dataset.slot);
+    const pieceId = dragData.pieceId;
+
+    if (pieceId === null) return;
+
+    swapPieces(pieceId, targetSlot);
+    dragData.pieceId = null;
+    dragData.sourceSlot = null;
+  }
+
+  // ==================== TOUCH SUPPORT ====================
+  let touchData = { pieceId: null, startX: 0, startY: 0, currentX: 0, currentY: 0, clone: null };
+
+  function handleTouchStart(e) {
+    const pieceEl = e.target.closest('.puzzle-piece');
+    if (!pieceEl || pieceEl.classList.contains('locked')) return;
+
+    e.preventDefault();
+    const touch = e.touches[0];
+    const pieceId = parseInt(pieceEl.dataset.pieceId);
+
+    touchData.pieceId = pieceId;
+    touchData.startX = touch.clientX;
+    touchData.startY = touch.clientY;
+
+    // Create floating clone
+    const clone = pieceEl.cloneNode(true);
+    clone.style.position = 'fixed';
+    clone.style.width = pieceEl.offsetWidth + 'px';
+    clone.style.height = pieceEl.offsetHeight + 'px';
+    clone.style.left = (touch.clientX - pieceEl.offsetWidth / 2) + 'px';
+    clone.style.top = (touch.clientY - pieceEl.offsetHeight / 2) + 'px';
+    clone.style.zIndex = '5000';
+    clone.style.opacity = '0.85';
+    clone.style.pointerEvents = 'none';
+    clone.style.boxShadow = 'var(--shadow-xl)';
+    clone.style.borderRadius = '6px';
+    clone.classList.add('dragging');
+    document.body.appendChild(clone);
+    touchData.clone = clone;
+
+    pieceEl.style.opacity = '0.3';
+
+    if (!state.isRunning && !state.isComplete) {
+      startTimer();
+    }
+  }
+
+  function handleTouchMove(e) {
+    if (!touchData.clone) return;
+    e.preventDefault();
+    const touch = e.touches[0];
+    touchData.currentX = touch.clientX;
+    touchData.currentY = touch.clientY;
+
+    touchData.clone.style.left = (touch.clientX - touchData.clone.offsetWidth / 2) + 'px';
+    touchData.clone.style.top = (touch.clientY - touchData.clone.offsetHeight / 2) + 'px';
+
+    // Highlight slot under touch
+    document.querySelectorAll('.puzzle-slot').forEach(s => s.classList.remove('drag-over'));
+    const el = document.elementFromPoint(touch.clientX, touch.clientY);
+    if (el) {
+      const slot = el.closest('.puzzle-slot');
+      if (slot) slot.classList.add('drag-over');
+    }
+  }
+
+  function handleTouchEnd(e) {
+    if (!touchData.clone) return;
+    e.preventDefault();
+
+    // Find slot under last touch position
+    const touch = e.changedTouches[0];
+    const el = document.elementFromPoint(touch.clientX, touch.clientY);
+
+    if (el) {
+      const slot = el.closest('.puzzle-slot');
+      if (slot) {
+        const targetSlot = parseInt(slot.dataset.slot);
+        swapPieces(touchData.pieceId, targetSlot);
+      }
+    }
+
+    // Cleanup
+    if (touchData.clone) {
+      touchData.clone.remove();
+      touchData.clone = null;
+    }
+
+    document.querySelectorAll('.puzzle-slot').forEach(s => s.classList.remove('drag-over'));
+
+    // Restore original piece opacity
+    const originalPiece = board.querySelector(`[data-piece-id="${touchData.pieceId}"]`);
+    if (originalPiece) originalPiece.style.opacity = '1';
+
+    touchData.pieceId = null;
+  }
+
+  // ==================== CLICK TO SWAP ====================
+  function handleSlotClick(e) {
+    const slot = e.target.closest('.puzzle-slot');
+    if (!slot) return;
+
+    const pieceEl = slot.querySelector('.puzzle-piece');
+    if (!pieceEl) return;
+    if (pieceEl.classList.contains('locked')) return;
+
+    const pieceId = parseInt(pieceEl.dataset.pieceId);
+    handlePieceClick(pieceId);
+  }
+
+  function handlePieceClick(pieceId) {
+    const piece = state.pieces.find(p => p.id === pieceId);
+    if (!piece || piece.currentSlot === piece.correctSlot) return;
+
+    if (state.selectedPiece === null) {
+      state.selectedPiece = pieceId;
+      const el = board.querySelector(`[data-piece-id="${pieceId}"]`);
+      if (el) {
+        el.style.outline = '3px solid var(--blue-500)';
+        el.style.outlineOffset = '-3px';
+      }
+    } else if (state.selectedPiece === pieceId) {
+      // Deselect
+      const el = board.querySelector(`[data-piece-id="${pieceId}"]`);
+      if (el) {
+        el.style.outline = '';
+        el.style.outlineOffset = '';
+      }
+      state.selectedPiece = null;
+    } else {
+      // Swap
+      const selectedPiece = state.pieces.find(p => p.id === state.selectedPiece);
+      if (selectedPiece) {
+        swapPieces(state.selectedPiece, piece.currentSlot);
+      }
+
+      // Clear selection visual
+      const prevEl = board.querySelector(`[data-piece-id="${state.selectedPiece}"]`);
+      if (prevEl) {
+        prevEl.style.outline = '';
+        prevEl.style.outlineOffset = '';
+      }
+      state.selectedPiece = null;
+    }
+  }
+
+  // ==================== GAME LOGIC ====================
+  function swapPieces(pieceId, targetSlot) {
+    const piece = state.pieces.find(p => p.id === pieceId);
+    if (!piece) return;
+
+    const sourceSlot = piece.currentSlot;
+    if (sourceSlot === targetSlot) return;
+
+    // Find piece in target slot
+    const otherPiece = state.pieces.find(p => p.currentSlot === targetSlot);
+
+    if (otherPiece && otherPiece.currentSlot === otherPiece.correctSlot) {
+      // Don't swap with locked pieces
+      showToast('Этот фрагмент уже на месте!');
+      return;
+    }
+
+    // Swap positions
+    piece.currentSlot = targetSlot;
+    if (otherPiece) {
+      otherPiece.currentSlot = sourceSlot;
+    }
+
+    state.moves++;
+
+    renderPieces();
+    updateStats();
+    saveState();
+
+    // Check completion
+    checkCompletion();
+  }
+
+  function checkCompletion() {
+    const allCorrect = state.pieces.every(p => p.currentSlot === p.correctSlot);
+    if (allCorrect) {
+      state.isComplete = true;
+      stopTimer();
+
+      // Add celebration animation
+      board.classList.add('celebrate');
+      setTimeout(() => board.classList.remove('celebrate'), 500);
+
+      // Show confetti
+      showConfetti();
+
+      // Show modal after delay
+      setTimeout(() => {
+        showWinModal();
+      }, 1000);
+
+      saveState();
+    }
+  }
+
+  // ==================== TIMER ====================
+  function startTimer() {
+    if (state.isRunning || state.isComplete) return;
+    state.isRunning = true;
+    state.timerInterval = setInterval(() => {
+      state.timerSeconds++;
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  function stopTimer() {
+    state.isRunning = false;
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+  }
+
+  function resetTimer() {
+    stopTimer();
+    state.timerSeconds = 0;
+    updateTimerDisplay();
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(state.timerSeconds / 60);
+    const seconds = state.timerSeconds % 60;
+    timerEl.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+  }
+
+  // ==================== STATS ====================
+  function updateStats() {
+    movesEl.textContent = state.moves;
+    const placed = state.pieces.filter(p => p.currentSlot === p.correctSlot).length;
+    placedEl.textContent = placed + '/' + TOTAL_PIECES;
+
+    const percent = (placed / TOTAL_PIECES) * 100;
+    progressFill.style.width = percent + '%';
+    progressText.textContent = placed + ' из ' + TOTAL_PIECES + ' элементов собрано';
+
+    const progressBar = document.querySelector('.progress-bar');
+    progressBar.setAttribute('aria-valuenow', placed);
+
+    const remainingHints = state.maxHints - state.hintsUsed;
+    hintCountEl.textContent = '(' + remainingHints + ')';
+  }
+
+  // ==================== HINTS ====================
+  function useHint() {
+    if (state.hintsUsed >= state.maxHints) {
+      showToast('Подсказки закончились!');
+      return;
+    }
+
+    // Find a misplaced piece and highlight its correct position
+    const misplaced = state.pieces.filter(p => p.currentSlot !== p.correctSlot);
+    if (misplaced.length === 0) return;
+
+    const randomPiece = misplaced[Math.floor(Math.random() * misplaced.length)];
+
+    // Highlight the correct slot for this piece
+    const correctSlot = board.querySelector(`[data-slot="${randomPiece.correctSlot}"]`);
+    if (correctSlot) {
+      correctSlot.classList.add('hint-highlight');
+      setTimeout(() => correctSlot.classList.remove('hint-highlight'), 3000);
+    }
+
+    // Also highlight the piece itself
+    const pieceEl = board.querySelector(`[data-piece-id="${randomPiece.id}"]`);
+    if (pieceEl) {
+      pieceEl.style.outline = '3px solid var(--amber-500)';
+      pieceEl.style.outlineOffset = '-3px';
+      setTimeout(() => {
+        pieceEl.style.outline = '';
+        pieceEl.style.outlineOffset = '';
+      }, 3000);
+    }
+
+    state.hintsUsed++;
+    updateStats();
+    saveState();
+    showToast('Подсказка: фрагмент #' + (randomPiece.id + 1) + ' должен быть на позиции ' + (randomPiece.correctSlot + 1));
+  }
+
+  function showPreview() {
+    // Temporarily show all pieces in correct positions
+    const originalPositions = state.pieces.map(p => p.currentSlot);
+
+    state.pieces.forEach(p => {
+      p.currentSlot = p.correctSlot;
+    });
+
+    renderPieces();
+
+    showToast('Предпросмотр: 3 секунды');
+
+    setTimeout(() => {
+      state.pieces.forEach((p, i) => {
+        p.currentSlot = originalPositions[i];
+      });
+      renderPieces();
+    }, 3000);
+  }
+
+  // ==================== CONTROLS ====================
+  function setupControls() {
+    document.getElementById('btnShuffle').addEventListener('click', function() {
+      startNewGame();
+      showToast('Пазл перемешан!');
+    });
+
+    document.getElementById('btnHint').addEventListener('click', useHint);
+    document.getElementById('btnPreview').addEventListener('click', showPreview);
+    document.getElementById('btnReset').addEventListener('click', function() {
+      if (confirm('Вы уверены? Прогресс будет сброшен.')) {
+        startNewGame();
+        showToast('Игра сброшена');
+      }
+    });
+
+    document.getElementById('btnPlayAgain').addEventListener('click', function() {
+      winModal.classList.remove('active');
+      startNewGame();
+    });
+
+    // Close modal on overlay click
+    winModal.addEventListener('click', function(e) {
+      if (e.target === winModal) {
+        winModal.classList.remove('active');
+      }
+    });
+
+    // Close modal on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && winModal.classList.contains('active')) {
+        winModal.classList.remove('active');
+      }
+    });
+  }
+
+  function setupDifficulty() {
+    const buttons = document.querySelectorAll('.diff-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        buttons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+
+        state.difficulty = btn.dataset.diff;
+
+        // Adjust hints based on difficulty
+        if (state.difficulty === 'easy') state.maxHints = 5;
+        else if (state.difficulty === 'medium') state.maxHints = 3;
+        else state.maxHints = 1;
+
+        startNewGame();
+        showToast('Сложность: ' + btn.textContent.trim());
+      });
+    });
+  }
+
+  // ==================== MODALS & TOASTS ====================
+  function showWinModal() {
+    document.getElementById('finalTime').textContent = timerEl.textContent;
+    document.getElementById('finalMoves').textContent = state.moves;
+    document.getElementById('finalHints').textContent = state.hintsUsed;
+
+    const diffNames = {easy: 'Легко', medium: 'Средне', hard: 'Сложно'};
+    document.getElementById('finalDifficulty').textContent = diffNames[state.difficulty] || '—';
+
+    winModal.classList.add('active');
+
+    // Focus trap
+    setTimeout(() => {
+      document.getElementById('btnPlayAgain').focus();
+    }, 100);
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  function showConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDelay = Math.random() * 2 + 's';
+      piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+      if (Math.random() > 0.5) {
+        piece.style.borderRadius = '50%';
+      }
+
+      container.appendChild(piece);
+    }
+
+    setTimeout(() => {
+      container.innerHTML = '';
+    }, 5000);
+  }
+
+  // ==================== LOCAL STORAGE ====================
+  function saveState() {
+    try {
+      const data = {
+        pieces: state.pieces,
+        moves: state.moves,
+        hintsUsed: state.hintsUsed,
+        timerSeconds: state.timerSeconds,
+        difficulty: state.difficulty,
+        isComplete: state.isComplete,
+        maxHints: state.maxHints
+      };
+      localStorage.setItem('deepfakePuzzleState', JSON.stringify(data));
+    } catch(e) {
+      // localStorage not available
+    }
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem('deepfakePuzzleState');
+      if (saved) {
+        const data = JSON.parse(saved);
+        state.pieces = data.pieces || [];
+        state.moves = data.moves || 0;
+        state.hintsUsed = data.hintsUsed || 0;
+        state.timerSeconds = data.timerSeconds || 0;
+        state.difficulty = data.difficulty || 'easy';
+        state.isComplete = data.isComplete || false;
+        state.maxHints = data.maxHints || 3;
+
+        // Set difficulty button
+        const diffBtn = document.querySelector(`[data-diff="${state.difficulty}"]`);
+        if (diffBtn) {
+          document.querySelectorAll('.diff-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-checked', 'false');
+          });
+          diffBtn.classList.add('active');
+          diffBtn.setAttribute('aria-checked', 'true');
+        }
+
+        if (state.isComplete) {
+          // Reset if completed
+          state.pieces = [];
+        }
+      }
+    } catch(e) {
+      // localStorage not available
+    }
+  }
+
+  // ==================== QUIZ ====================
+  const quizData = [
+    {
+      question: 'Что такое Deepfake?',
+      options: [
+        'Тип компьютерного вируса',
+        'Синтетическое медиа, созданное с помощью ИИ',
+        'Социальная сеть',
+        'Программа для редактирования фото'
+      ],
+      correct: 1,
+      explanation: 'Deepfake — это синтетическое медиа (видео, аудио, изображения), созданное с помощью технологий искусственного интеллекта, в частности генеративно-состязательных сетей (GAN).'
+    },
+    {
+      question: 'Какой признак НЕ характерен для deepfake-видео?',
+      options: [
+        'Неестественное моргание',
+        'Размытые границы лица',
+        'Высокое качество и естественность всех деталей',
+        'Несовпадение движения губ со звуком'
+      ],
+      correct: 2,
+      explanation: 'Хотя технологии улучшаются, deepfake часто имеет артефакты: неестественное моргание, размытые границы, проблемы с синхронизацией губ и аномалии освещения.'
+    },
+    {
+      question: 'Что такое GAN в контексте deepfake?',
+      options: [
+        'Графическая анимационная сеть',
+        'Генеративно-состязательная сеть',
+        'Глобальная аналитическая система',
+        'Групповая алгоритмическая настройка'
+      ],
+      correct: 1,
+      explanation: 'GAN (Generative Adversarial Network) — генеративно-состязательная сеть, состоящая из двух нейросетей: генератора и дискриминатора, которые соревнуются друг с другом.'
+    },
+    {
+      question: 'Какой лучший способ защититься от дезинформации через deepfake?',
+      options: [
+        'Никогда не смотреть видео',
+        'Верить только социальным сетям',
+        'Проверять информацию в нескольких источниках',
+        'Игнорировать все новости'
+      ],
+      correct: 2,
+      explanation: 'Перекрёстная проверка информации в нескольких независимых и надёжных источниках — самый эффективный способ верификации контента.'
+    },
+    {
+      question: 'Что делать, если вы увидели подозрительное видео с известным человеком?',
+      options: [
+        'Сразу поделиться с друзьями',
+        'Проверить источник и поискать подтверждение',
+        'Удалить его из интернета',
+        'Ничего не делать'
+      ],
+      correct: 1,
+      explanation: 'Всегда проверяйте источник публикации, ищите подтверждение в авторитетных СМИ и обращайте внимание на признаки подделки перед тем, как делиться контентом.'
+    }
+  ];
+
+  let quizState = {
+    current: 0,
+    score: 0,
+    answered: false
+  };
+
+  function setupQuiz() {
+    renderQuizQuestion();
+
+    document.getElementById('quizNext').addEventListener('click', function() {
+      quizState.current++;
+      if (quizState.current >= quizData.length) {
+        showQuizResult();
+      } else {
+        renderQuizQuestion();
+      }
+    });
+
+    document.getElementById('quizRestart').addEventListener('click', function() {
+      quizState.current = 0;
+      quizState.score = 0;
+      quizState.answered = false;
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizQuestion').parentElement.querySelectorAll('.quiz-option, .quiz-feedback, #quizNext').forEach(el => {
+        if (el.id !== 'quizResult') el.style.display = '';
+      });
+      document.querySelector('.quiz-options').style.display = '';
+      document.getElementById('quizQuestion').style.display = '';
+      document.querySelector('.quiz-progress').style.display = '';
+      renderQuizQuestion();
+    });
+  }
+
+  function renderQuizQuestion() {
+    const q = quizData[quizState.current];
+    quizState.answered = false;
+
+    document.getElementById('quizProgress').textContent = 'Вопрос ' + (quizState.current + 1) + ' из ' + quizData.length;
+    document.getElementById('quizQuestion').textContent = q.question;
+
+    const optionsContainer = document.getElementById('quizOptions');
+    optionsContainer.innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+
+      btn.addEventListener('click', function() {
+        if (quizState.answered) return;
+        quizState.answered = true;
+
+        // Mark selected
+        optionsContainer.querySelectorAll('.quiz-option').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-checked', 'true');
+
+        // Show correct/wrong
+        if (idx === q.correct) {
+          btn.classList.add('correct');
+          quizState.score++;
+          showQuizFeedback(true, q.explanation);
+        } else {
+          btn.classList.add('wrong');
+          // Highlight correct answer
+          optionsContainer.children[q.correct].classList.add('correct');
+          showQuizFeedback(false, q.explanation);
+        }
+
+        // Show next button
+        document.getElementById('quizNext').style.display = 'inline-flex';
+        document.getElementById('quizNext').textContent =
+          quizState.current >= quizData.length - 1 ? 'Показать результат' : 'Следующий вопрос →';
+      });
+
+      optionsContainer.appendChild(btn);
+    });
+
+    document.getElementById('quizFeedback').classList.remove('show');
+    document.getElementById('quizNext').style.display = 'none';
+  }
+
+  function showQuizFeedback(isCorrect, explanation) {
+    const feedback = document.getElementById('quizFeedback');
+    feedback.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+    feedback.innerHTML = '<strong>' + (isCorrect ? '✅ Правильно!' : '❌ Неправильно.') + '</strong> ' + explanation;
+  }
+
+  function showQuizResult() {
+    document.querySelector('.quiz-progress').style.display = 'none';
+    document.getElementById('quizQuestion').style.display = 'none';
+    document.querySelector('.quiz-options').style.display = 'none';
+    document.getElementById('quizFeedback').classList.remove('show');
+    document.getElementById('quizNext').style.display = 'none';
+
+    const resultDiv = document.getElementById('quizResult');
+    resultDiv.style.display = 'block';
+
+    const percent = Math.round((quizState.score / quizData.length) * 100);
+
+    let icon, title, text;
+    if (percent >= 80) {
+      icon = '🏆';
+      title = 'Отлично!';
+      text = 'Вы ответили правильно на ' + quizState.score + ' из ' + quizData.length + ' вопросов. Вы хорошо разбираетесь в теме цифровой грамотности!';
+    } else if (percent >= 50) {
+      icon = '👍';
+      title = 'Хороший результат!';
+      text = 'Вы ответили правильно на ' + quizState.score + ' из ' + quizData.length + ' вопросов. Есть что улучшить — перечитайте материалы выше.';
+    } else {
+      icon = '📚';
+      title = 'Стоит подучить';
+      text = 'Вы ответили правильно на ' + quizState.score + ' из ' + quizData.length + ' вопросов. Рекомендуем внимательно изучить информационные разделы выше.';
+    }
+
+    document.getElementById('quizResultIcon').textContent = icon;
+    document.getElementById('quizResultTitle').textContent = title;
+    document.getElementById('quizResultText').textContent = text;
+  }
+
+  // ==================== UTILITY ====================
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // ==================== START ====================
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
+
